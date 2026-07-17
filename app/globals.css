@@ -3,27 +3,32 @@
 /*
  * DESIGN TOKEN CONTRACT — the names below are load-bearing.
  * Pre-baked pages (/auth) and platform components style themselves ONLY with
- * these variables, so a redesign = redefining their values here. When you
- * restyle the app, KEEP every token name (change the values freely) and keep
- * the @theme inline mapping so Tailwind utilities like bg-primary keep working.
+ * these variables, so a redesign = redefining their values here.
+ *
+ * Rétro-punch editorial palette:
+ *   crème      #FAF3E0  — background warmth
+ *   encre      #1A1A1A  — primary ink
+ *   moutarde   #F4C430  — secondary / highlight
+ *   bordeaux   #8B1A1A  — accent / depth
+ *   bleu élec. #2E86DE  — ring / focus / spark
  */
 :root {
-  --background: #fdfcfa;
-  --foreground: #1c1917;
-  --card: #ffffff;
-  --card-foreground: #1c1917;
-  --muted: #f5f3f0;
-  --muted-foreground: #78716c;
-  --border: #e7e2dc;
-  --input: #e7e2dc;
-  --primary: #1c1917;
-  --primary-foreground: #fdfcfa;
-  --secondary: #f5f3f0;
-  --secondary-foreground: #1c1917;
-  --accent: #ea683c;
-  --accent-foreground: #ffffff;
-  --destructive: #dc2626;
-  --ring: #ea683c;
+  --background: #FAF3E0;
+  --foreground: #1A1A1A;
+  --card: #FFFFFF;
+  --card-foreground: #1A1A1A;
+  --muted: #F5EFD9;
+  --muted-foreground: #6B5D4F;
+  --border: #E7DFC9;
+  --input: #E7DFC9;
+  --primary: #1A1A1A;
+  --primary-foreground: #FAF3E0;
+  --secondary: #F4C430;
+  --secondary-foreground: #1A1A1A;
+  --accent: #8B1A1A;
+  --accent-foreground: #FAF3E0;
+  --destructive: #DC2626;
+  --ring: #2E86DE;
   --radius: 0.75rem;
 }
 
@@ -47,11 +52,231 @@
   --radius-app: var(--radius);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-anton: "Anton", "Oswald", "Impact", "Haettenschweiler", "Arial Narrow Bold", "Franklin Gothic Bold", system-ui, sans-serif;
+}
+
+/* ── Global reset ────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-sans), system-ui, sans-serif;
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  line-height: 1.6;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+/* ── Selection ───────────────────────────────────────────────── */
+::selection {
+  background: var(--secondary);
+  color: var(--foreground);
+}
+
+::-moz-selection {
+  background: var(--secondary);
+  color: var(--foreground);
+}
+
+/* ── Focus visible baseline ──────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+
+/* ── Keyframes ───────────────────────────────────────────────── */
+
+/* Entrance with overshoot — cubic-bezier(0.34, 1.56, 0.64, 1) */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(1.75rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Vertical slide for section transitions */
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(2.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Micro-jiggle for sketch card hover */
+@keyframes jiggle {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  20% {
+    transform: rotate(-0.9deg);
+  }
+  40% {
+    transform: rotate(0.7deg);
+  }
+  60% {
+    transform: rotate(-0.5deg);
+  }
+  80% {
+    transform: rotate(0.3deg);
+  }
+}
+
+/* CULT stamp entrance — overshoot scale */
+@keyframes stamp-in {
+  0% {
+    opacity: 0;
+    transform: rotate(var(--stamp-rotate, 14deg)) scale(1.8);
+  }
+  55% {
+    opacity: 1;
+    transform: rotate(var(--stamp-rotate, 14deg)) scale(0.88);
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(var(--stamp-rotate, 14deg)) scale(1);
+  }
+}
+
+/* Post-it float — gentle drift */
+@keyframes post-it-float {
+  0%,
+  100% {
+    transform: rotate(var(--post-rotate, 2deg)) translateY(0);
+  }
+  50% {
+    transform: rotate(var(--post-rotate, 2deg)) translateY(-0.4rem);
+  }
+}
+
+/* Scanline flicker for vintage TV */
+@keyframes scanline {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* Stagger helper — used via inline animation-delay in page */
+@keyframes stagger-in {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem) rotate(var(--stagger-rotate, 0deg));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(var(--stagger-rotate, 0deg));
+  }
+}
+
+/* ── Reduced motion ──────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  @keyframes fade-in-up {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes slide-up {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes stamp-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+      transform: rotate(var(--stamp-rotate, 14deg));
+    }
+  }
+
+  @keyframes stagger-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+      transform: rotate(var(--stagger-rotate, 0deg));
+    }
+  }
 }
